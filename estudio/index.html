@@ -525,8 +525,7 @@ p{margin:1.5mm 0}ul,ol{margin:1mm 0 2mm;padding-left:5mm}li{margin:.6mm 0}table{
 .pq{break-inside:avoid;margin:0 0 4mm}.pq p{margin:0 0 1mm;font-weight:700}.pq ol{list-style:lower-alpha;margin:0;padding-left:7mm}
 .sol{columns:4;font-size:10pt}.sol div{break-inside:avoid}
 @media screen{body{max-width:190mm;margin:10mm auto;padding:0 6mm}}`;
-function wrapDoc(title,body,big){return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${PCSS(big)}</style></head><body>${body}<script>window.addEventListener('load',()=>setTimeout(()=>window.print(),500))<\/script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
-</body></html>`}
+function wrapDoc(title,body,big){return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${PCSS(big)}</style></head><body>${body}<script>window.addEventListener('load',()=>setTimeout(()=>window.print(),500))<\/script></body></html>`}
 let dlns=null;
 async function output(name,html,msgEl){
   // 1) en claude.ai: descarga; 2) en el navegador: abre una pestaña e imprime
@@ -577,5 +576,6 @@ tChips();chips();show();setView(view);
 window.__ope={genQ,T};
 }
 </script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
 </body>
 </html>
